@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР 10 - Ford Service</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { text-align: center; }
+        .student { color: blue; font-style: italic; text-align: center; margin-bottom: 20px; font-size: 1.2em; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; border-bottom: 3px solid black; font-weight: bold; }
+        h2 { border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Автомайстерня "Ford"</h1>
+    <div class="student">
+        Студент: Коноваленко Денис Юрійович <br>
+        Група: КІБ-220146
+    </div>
+
+    <h2>Клієнти</h2>
+    <table>
+        <tr><th>Компанія</th><th>Телефон</th><th>Контакт</th><th>Адреса</th></tr>
+        {% for c in clients %}
+        <tr>
+            <td>{{ c.company_name }}</td><td>{{ c.phone }}</td><td>{{ c.contact_person }}</td><td>{{ c.address }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Автомобілі</h2>
+    <table>
+        <tr><th>Модель</th><th>Ціна нової</th><th>Власник</th></tr>
+        {% for c in cars %}
+        <tr>
+            <td>{{ c.get_model_display }}</td><td>{{ c.new_price }}</td><td>{{ c.client }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Ремонти</h2>
+    <table>
+        <tr><th>Дата</th><th>Авто</th><th>Тип</th><th>Годин</th><th>Ціна/год</th><th>Знижка</th></tr>
+        {% for r in repairs %}
+        <tr>
+            <td>{{ r.start_date }}</td><td>{{ r.car }}</td><td>{{ r.get_repair_type_display }}</td>
+            <td>{{ r.hours_needed }}</td><td>{{ r.hourly_rate }}</td><td>{{ r.discount }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

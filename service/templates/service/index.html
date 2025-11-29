@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ЛР 10 - Ford Service</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+
+        h1 { color: #2c3e50; text-align: center; }
+
+        .student-info {
+            font-size: 1.2em;
+            font-style: italic;
+            color: #0056b3; /* Синій колір */
+            margin-bottom: 30px;
+            text-align: right;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        h2 { border-left: 5px solid #0056b3; padding-left: 10px; margin-top: 40px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            overflow: hidden; /* Щоб текст не ламав ширину */
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            border-bottom: 2px solid black;
+        }
+
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <h1>Лабораторна робота №10: Інформаційна система СТО</h1>
+
+    <div class="student-info">
+        Виконав: {{ student_name }}, Група: {{ group }}
+    </div>
+
+    <h2>Список ремонтів</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Дата</th>
+                <th>Автомобіль (FK)</th> <th>Тип</th>
+                <th>Ціна/год</th>
+                <th>Години</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in repairs %}
+            <tr>
+                <td>{{ r.repair_id }}</td>
+                <td>{{ r.start_date }}</td>
+                <td>{{ r.car }}</td>
+                <td>{{ r.repair_type }}</td>
+                <td>{{ r.hourly_rate }}</td>
+                <td>{{ r.hours_needed }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Автомобілі</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Модель</th>
+                <th>Ціна</th>
+                <th>Власник (FK)</th> </tr>
+        </thead>
+        <tbody>
+            {% for c in cars %}
+            <tr>
+                <td>{{ c.car_id }}</td>
+                <td>{{ c.model }}</td>
+                <td>{{ c.new_price }}</td>
+                <td>{{ c.client }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+     <h2>Клієнти</h2>
+     <table>
+         <thead>
+             <tr>
+                 <th>Компанія</th>
+                 <th>Рахунок</th>
+                 <th>Телефон</th>
+                 <th>Контактна особа</th>
+             </tr>
+         </thead>
+         <tbody>
+             {% for cl in clients %}
+             <tr>
+                 <td>{{ cl.company_name }}</td>
+                 <td>{{ cl.account_num }}</td>
+                 <td>{{ cl.phone }}</td>
+                 <td>{{ cl.contact_person }}</td>
+             </tr>
+             {% endfor %}
+         </tbody>
+     </table>
+
+</body>
+</html>
